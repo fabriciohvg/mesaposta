@@ -10,10 +10,10 @@ import {
   Quote,
   Shuffle,
   ShieldCheck,
-  UtensilsCrossed,
   Users,
 } from "lucide-react";
 import { CtaButton, Divider, Eyebrow, SectionHeading, StripeBar } from "@/components/marketing/shared";
+import { SiteHeader } from "@/components/marketing/site-header";
 import { AUTHOR_HANDLE, AUTHOR_NAME, PRICE_LABEL } from "@/lib/site";
 
 const painPoints = [
@@ -31,7 +31,7 @@ const painPoints = [
   },
   {
     icon: HelpCircle,
-    text: "Fica na dúvida sobre quais regras de etiqueta realmente importam — e quais pode deixar de lado.",
+    text: "Fica na dúvida sobre as regras de etiqueta... e se há situações em que pode deixar alguma de lado.",
   },
 ];
 
@@ -53,7 +53,7 @@ const curriculum = [
     description: "Pratos, xícaras, canecas, talheres, taças e guardanapos, sem mistério.",
   },
   {
-    title: "O que não pode faltar",
+    title: "Itens essenciais e acessórios",
     description: "Sousplat e porta-guardanapos: os detalhes que elevam qualquer mesa.",
   },
   {
@@ -129,21 +129,13 @@ export default function Home() {
     <div className="flex flex-1 flex-col bg-brand-cream">
       <StripeBar />
 
-      <header className="sticky top-0 z-50 border-b border-brand-gold/15 bg-brand-cream/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-          <div className="flex items-center gap-2">
-            <UtensilsCrossed className="size-5 text-brand-sage" />
-            <span className="font-heading text-lg text-brand-sage">Mesa Posta Descomplicada</span>
-          </div>
-          <CtaButton size="sm">Quero o meu</CtaButton>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-cream to-brand-cream-soft">
+      <section id="hero" className="relative overflow-hidden bg-gradient-to-b from-brand-cream to-brand-cream-soft">
         <div className="mx-auto grid max-w-6xl gap-16 px-6 py-20 md:grid-cols-2 md:items-center md:py-28">
           <div>
-            <Eyebrow>Guia digital de mesa posta</Eyebrow>
+            <Eyebrow>Seu e-book sobre mesa posta</Eyebrow>
             <h1 className="mt-4 font-heading text-5xl text-brand-sage sm:text-6xl">
               Mesa Posta
               <span className="block italic text-brand-sage/90">Descomplicada</span>
@@ -156,12 +148,12 @@ export default function Home() {
               da manhã em família ao jantar especial, sem enrolação e sem regras engessadas.
             </p>
 
-            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <CtaButton>Quero meu guia por {PRICE_LABEL}</CtaButton>
-              <span className="text-sm text-brand-ink-soft">Pagamento único &middot; acesso imediato</span>
+            <div className="mt-8 flex flex-col items-center sm:items-start gap-3">
+              <CtaButton className="w-full">Quero meu guia por {PRICE_LABEL}</CtaButton>
+              <span className="text-sm w-full text-center text-brand-ink-soft">Pagamento único &middot; acesso imediato</span>
             </div>
 
-            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-brand-ink-soft">
+            <div className="mt-10 flex flex-wrap gap-x-3 justify-center gap-y-3 text-sm text-brand-ink-soft">
               <span className="flex items-center gap-2">
                 <ShieldCheck className="size-4 text-brand-sage-light" />
                 Garantia de 7 dias
@@ -416,8 +408,8 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-2 text-sm text-brand-cream/85">
-            <ShieldCheck className="size-5" />
+          <div className="mt-8 flex sm:items-start gap-1 text-sm text-brand-cream/85">
+            <ShieldCheck className="hidden sm:block size-5" />
             Garantia incondicional de 7 dias. Se não for para você, devolvemos 100% do seu dinheiro.
           </div>
         </div>
