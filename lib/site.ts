@@ -1,5 +1,7 @@
 export const CHECKOUT_URL = "https://pay.hotmart.com/W106686539E";
 export const PRICE_LABEL = "R$ 47,00";
+export const COUPON_CODE = "AGORA15";
+export const COUPON_DISCOUNT = "15% OFF";
 export const AUTHOR_NAME = "Evelyn Guimarães";
 export const AUTHOR_HANDLE = "mesapostadescomplicada";
 export const STRIPE_COLORS = [

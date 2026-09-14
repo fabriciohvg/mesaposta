@@ -25,7 +25,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Guia Prático de Mesa Posta Descomplicada | Evelyn Guimarães",
   description:
-    "Aprenda o essencial da mesa posta, sem complicação. Guia digital completo com passo a passo, combinações e checklist bônus — por apenas R$ 47,00.",
+    "Aprenda o essencial da mesa posta, sem complicação. Guia digital completo por R$ 47,00. Use o cupom AGORA15 e ganhe 15% de desconto.",
 };
 
 export default function RootLayout({

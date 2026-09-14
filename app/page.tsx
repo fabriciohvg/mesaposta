@@ -12,7 +12,14 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { CtaButton, Divider, Eyebrow, SectionHeading, StripeBar } from "@/components/marketing/shared";
+import {
+  CouponOffer,
+  CtaButton,
+  Divider,
+  Eyebrow,
+  SectionHeading,
+  StripeBar,
+} from "@/components/marketing/shared";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { AUTHOR_HANDLE, AUTHOR_NAME, PRICE_LABEL } from "@/lib/site";
 
@@ -133,27 +140,35 @@ export default function Home() {
 
       {/* Hero */}
       <section id="hero" className="relative overflow-hidden bg-gradient-to-b from-brand-cream to-brand-cream-soft">
-        <div className="mx-auto grid max-w-6xl gap-16 px-6 py-20 md:grid-cols-2 md:items-center md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-8 sm:gap-14 sm:px-6 sm:py-14 md:grid-cols-2 md:items-center md:gap-16 md:py-12 lg:py-16 xl:py-20">
           <div>
             <Eyebrow>Seu e-book sobre mesa posta</Eyebrow>
-            <h1 className="mt-4 font-heading text-5xl text-brand-sage sm:text-6xl">
+            <h1 className="mt-3 font-heading text-4xl text-brand-sage sm:mt-4 sm:text-6xl">
               Mesa Posta
               <span className="block italic text-brand-sage/90">Descomplicada</span>
             </h1>
-            <p className="mt-6 text-lg text-brand-ink-soft">
+            <p className="mt-4 text-base text-brand-ink-soft sm:mt-6 sm:text-lg">
               Aprenda o essencial, sem complicação. Porque o dia a dia também merece uma mesa posta.
             </p>
-            <p className="mt-4 text-brand-ink">
-              Um guia prático e ilustrado para você montar mesas bonitas com o que já tem em casa: do café
-              da manhã em família ao jantar especial, sem enrolação e sem regras engessadas.
+            <p className="mt-3 text-sm leading-relaxed text-brand-ink sm:mt-4 sm:text-base">
+              <span className="sm:hidden">
+                Um guia ilustrado para criar mesas bonitas com o que você já tem em casa.
+              </span>
+              <span className="hidden sm:inline">
+                Um guia prático e ilustrado para você montar mesas bonitas com o que já tem em casa: do
+                café da manhã em família ao jantar especial, sem enrolação e sem regras engessadas.
+              </span>
             </p>
 
-            <div className="mt-8 flex flex-col items-center sm:items-start gap-3">
+            <div className="mt-5 flex flex-col items-center gap-2.5 sm:mt-7 sm:items-start">
+              <CouponOffer className="w-full" />
               <CtaButton className="w-full">Quero meu guia por {PRICE_LABEL}</CtaButton>
-              <span className="text-sm w-full text-center text-brand-ink-soft">Pagamento único &middot; acesso imediato</span>
+              <span className="w-full text-center text-xs text-brand-ink-soft sm:text-sm">
+                Pagamento único &middot; acesso imediato
+              </span>
             </div>
 
-            <div className="mt-10 flex flex-wrap gap-x-3 justify-center gap-y-3 text-sm text-brand-ink-soft">
+            <div className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-2 text-xs text-brand-ink-soft sm:mt-9 sm:text-sm">
               <span className="flex items-center gap-2">
                 <ShieldCheck className="size-4 text-brand-sage-light" />
                 Garantia de 7 dias
@@ -402,7 +417,8 @@ export default function Home() {
               <span className="text-sm text-brand-ink-soft">à vista, sem mensalidade</span>
             </div>
 
-            <CtaButton className="mt-6 w-full">Quero meu guia agora</CtaButton>
+            <CouponOffer className="mt-6 w-full" />
+            <CtaButton className="mt-3 w-full">Quero meu guia agora</CtaButton>
             <p className="mt-3 text-center text-xs text-brand-ink-soft">
               Pagamento processado com segurança
             </p>
@@ -441,9 +457,12 @@ export default function Home() {
         <p className="mt-3 text-white/90">
           Comece hoje mesmo a descomplicar suas refeições, por apenas {PRICE_LABEL}.
         </p>
-        <CtaButton variant="inverted" className="mt-6">
-          Quero meu guia agora
-        </CtaButton>
+        <div className="mx-auto mt-6 flex max-w-md flex-col items-center gap-3">
+          <CouponOffer tone="dark" className="w-full" />
+          <CtaButton variant="inverted" className="w-full sm:w-auto">
+            Quero meu guia agora
+          </CtaButton>
+        </div>
       </section>
 
       {/* Footer */}

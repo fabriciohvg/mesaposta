@@ -1,6 +1,7 @@
-import { ArrowRight, Heart } from "lucide-react";
+import { ArrowRight, BadgePercent, Heart } from "lucide-react";
+import { CouponCodeButton } from "@/components/marketing/coupon-code-button";
 import { cn } from "@/lib/utils";
-import { CHECKOUT_URL, STRIPE_COLORS } from "@/lib/site";
+import { CHECKOUT_URL, COUPON_CODE, COUPON_DISCOUNT, STRIPE_COLORS } from "@/lib/site";
 
 export function StripeBar() {
   return (
@@ -70,6 +71,50 @@ export function Divider({ light = false, className }: { light?: boolean; classNa
       <span className={cn("h-px w-16", light ? "bg-brand-cream/40" : "bg-brand-sage-light/40")} />
       <Heart className={cn("size-4", light ? "text-brand-cream/70" : "text-brand-sage-light")} />
       <span className={cn("h-px w-16", light ? "bg-brand-cream/40" : "bg-brand-sage-light/40")} />
+    </div>
+  );
+}
+
+export function CouponOffer({
+  tone = "light",
+  compact = false,
+  className,
+}: {
+  tone?: "light" | "dark";
+  compact?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      role="note"
+      aria-label={`${COUPON_DISCOUNT} com o cupom ${COUPON_CODE}`}
+      className={cn(
+        "inline-flex items-center rounded-2xl border font-sans",
+        compact ? "gap-2 px-2 py-1.5 text-xs" : "gap-3 p-3 text-sm shadow-sm sm:p-4",
+        tone === "light" &&
+          "border-brand-rose/25 bg-gradient-to-r from-brand-rose-pale/65 to-brand-gold-pale/65 text-brand-ink",
+        tone === "dark" && "border-white/25 bg-white/10 text-white",
+        className
+      )}
+    >
+      <span
+        className={cn(
+          "flex shrink-0 items-center justify-center rounded-full",
+          compact ? "size-7 max-[374px]:hidden" : "size-10",
+          tone === "light" ? "bg-brand-paper/80 text-brand-rose" : "bg-white/10 text-brand-gold-pale"
+        )}
+      >
+        <BadgePercent className={compact ? "size-4" : "size-5"} aria-hidden="true" />
+      </span>
+
+      <span className="min-w-0 flex-1 text-left leading-tight">
+        <strong className={cn("block font-bold", !compact && "text-base")}>{COUPON_DISCOUNT}</strong>
+        {!compact && (
+          <span className="mt-1 block text-xs opacity-70">Copie e use no checkout</span>
+        )}
+      </span>
+
+      <CouponCodeButton code={COUPON_CODE} tone={tone} compact={compact} />
     </div>
   );
 }
